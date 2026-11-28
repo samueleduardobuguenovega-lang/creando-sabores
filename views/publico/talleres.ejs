@@ -95,15 +95,15 @@
     });
   %>
 
-  <div class="carpetas">
+  <div class="carpetas carpetas-talleres">
     <% Array.from(porTematica.entries()).forEach(function (grupo) { const tematicaActual = grupo[0]; const lista = grupo[1]; %>
-      <section class="carpeta">
+      <section class="carpeta<%= lista.length > 1 ? ' carpeta-tematica-multiple' : '' %>">
         <div class="carpeta-tab">
           <h2><%= tematicaActual %></h2>
           <span><%= lista.length %></span>
         </div>
         <div class="carpeta-cuerpo">
-          <ul class="fichas-archivo">
+          <ul class="fichas-archivo talleres-grilla">
             <% lista.forEach(function (taller) { %>
               <%- include('../partials/ficha-taller', { taller: taller }) %>
             <% }) %>

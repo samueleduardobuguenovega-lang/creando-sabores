@@ -31,8 +31,12 @@
 
 <% if (videos.length === 0) { %>
   <div class="estado-vacio">
-    <p>No hay videos con esos filtros.</p>
-    <a class="boton" href="/videos">Ver todos los videos</a>
+    <% if (chips && chips.length) { %>
+      <p>No hay videos con esos filtros.</p>
+      <a class="boton" href="/videos">Ver todos los videos</a>
+    <% } else { %>
+      <p>Todavía no hay videos publicados.</p>
+    <% } %>
   </div>
 <% } else { %>
   <div class="carpetas">

@@ -38,8 +38,12 @@
 
 <% if (documentos.length === 0) { %>
   <div class="estado-vacio">
-    <p>No hay documentos con esos filtros.</p>
-    <a class="boton" href="/documentos">Ver todos los documentos</a>
+    <% if (chips && chips.length) { %>
+      <p>No hay documentos con esos filtros.</p>
+      <a class="boton" href="/documentos">Ver todos los documentos</a>
+    <% } else { %>
+      <p>Todavía no hay documentos publicados.</p>
+    <% } %>
   </div>
 <% } else { %>
   <ul class="galeria-archivos">

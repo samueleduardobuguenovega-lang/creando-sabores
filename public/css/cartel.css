@@ -3339,3 +3339,75 @@ p,
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Ajustes de escritorio: se mantienen fuera del layout móvil y tablet. */
+@media (min-width: 1025px) {
+  @media (min-width: 1200px) {
+    .cabecera .busqueda {
+      flex: 1 1 300px;
+      min-width: 276px;
+      max-width: 380px;
+    }
+  }
+
+  .caratula-corta > * {
+    box-sizing: border-box;
+    padding-inline: 2.5rem;
+  }
+
+  .caratula-ejecuciones .filtros {
+    justify-content: flex-start;
+  }
+
+  .carpetas-talleres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .carpetas-talleres > .carpeta {
+    min-width: 0;
+  }
+
+  .carpetas-talleres > .carpeta-tematica-multiple {
+    grid-column: 1 / -1;
+  }
+
+  .carpeta-cuerpo > .talleres-grilla {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  }
+
+  .talleres-grilla > .ficha-archivo > .foto-hueco.folio {
+    height: 112px;
+    aspect-ratio: auto;
+  }
+
+  .admin-columnas {
+    display: grid;
+    grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .admin-columnas > .tarjeta {
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .admin-ejecuciones td[data-columna="Fecha"] {
+    white-space: nowrap;
+  }
+
+  .receta-formulario {
+    max-width: 680px;
+    margin: 32px auto;
+  }
+
+  .receta-formulario > .formulario {
+    max-width: 680px;
+  }
+
+  .tarjeta-mi-clave {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+}

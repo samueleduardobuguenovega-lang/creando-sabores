@@ -1,5 +1,6 @@
 <%- include('../partials/head') %>
 
+<div class="receta-formulario">
 <h1><%= titulo %></h1>
 
 <% if (errores.length > 0) { %>
@@ -106,5 +107,6 @@
   <form id="eliminar-receta" method="post" action="/admin/recetas/<%= receta.id %>/eliminar"
         class="en-linea" data-confirmar="¿Eliminar esta receta y sus asociaciones?"></form>
 <% } %>
+</div>
 
 <%- include('../partials/footer') %>

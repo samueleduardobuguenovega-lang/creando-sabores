@@ -19,8 +19,6 @@ router.get('/panel', requiereSesion, async (req, res, next) => {
               COUNT(*) FILTER (WHERE estado = 'finalizado')::int AS finalizados
          FROM taller`
     );
-    const { rows: recetas } = await query('SELECT COUNT(*)::int AS total FROM receta');
-    const { rows: ejecuciones } = await query('SELECT COUNT(*)::int AS total FROM ejecucion');
     const { rows: ultimasEjecuciones } = await query(
       `SELECT e.id, e.fecha_ejecucion, e.cantidad_participantes,
               t.nombre AS taller, t.id AS id_taller
@@ -37,8 +35,6 @@ router.get('/panel', requiereSesion, async (req, res, next) => {
     res.render('admin/panel', {
       titulo: 'Panel principal',
       resumen: resumen[0],
-      totalRecetas: recetas[0].total,
-      totalEjecuciones: ejecuciones[0].total,
       ultimasEjecuciones,
       ultimosTalleres,
     });
@@ -439,27 +435,19 @@ router.get('/admin/auditoria', requiereRol('admin'), async (req, res, next) => {
 const PENDIENTES = {
   recetas: {
     titulo: 'Recetas',
-    responsable: 'Francisco Puelles',
-    tarea: 'T5',
-    descripcion: 'Ficha PDF de recetas, código único y vínculo con uno o varios talleres (RF-04 / CU-04).',
+    descripcion: 'Ficha de cada receta con su PDF y su vínculo con los talleres.',
   },
   documentos: {
     titulo: 'Documentos PDF',
-    responsable: 'Goran Almendra',
-    tarea: 'T7',
-    descripcion: 'Subida de PDF, validación de tamaño y tipo, y visor dentro del navegador (RF-05 / CU-05).',
+    descripcion: 'Subida y consulta de documentos en PDF asociados a un taller o a una receta.',
   },
   videos: {
     titulo: 'Videos',
-    responsable: 'Goran Almendra',
-    tarea: 'T8',
-    descripcion: 'Registro de enlaces de YouTube y Vimeo con nombre, descripción y asociación (RF-05 / CU-05).',
+    descripcion: 'Enlaces de YouTube y Vimeo con nombre, descripción y taller asociado.',
   },
   ejecuciones: {
     titulo: 'Ejecuciones',
-    responsable: 'Francisco Puelles',
-    tarea: 'T6',
-    descripcion: 'Documentar la ejecución del taller: fecha, participantes y observaciones (RF-06 / CU-06).',
+    descripcion: 'Registro de lo que ocurrió en cada taller: fecha, participantes y observaciones.',
   },
 };
 

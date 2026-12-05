@@ -20,20 +20,11 @@
     <span class="indicador-numero"><%= resumen.finalizados %></span>
     <span class="indicador-texto">Finalizados</span>
   </div>
-  <div class="indicador">
-    <span class="indicador-numero"><%= totalRecetas %></span>
-    <span class="indicador-texto">Recetas</span>
-  </div>
-  <div class="indicador">
-    <span class="indicador-numero"><%= totalEjecuciones %></span>
-    <span class="indicador-texto">Ejecuciones</span>
-  </div>
 </section>
 
 <section class="acciones accesos">
   <a class="boton boton-primario" href="/admin/talleres/nuevo">Nuevo taller</a>
   <a class="boton" href="/admin/talleres">Consultar talleres</a>
-  <a class="boton" href="/admin/ejecuciones">Registrar ejecución</a>
 </section>
 
 <div class="dos-columnas">
@@ -49,9 +40,9 @@
         <tbody>
           <% ultimasEjecuciones.forEach(function (fila) { %>
             <tr>
-              <td><%= fecha(fila.fecha_ejecucion) %></td>
-              <td><a href="/admin/talleres/<%= fila.id_taller %>"><%= fila.taller %></a></td>
-              <td class="numero"><%= fila.cantidad_participantes %></td>
+              <td data-etiqueta="Fecha"><%= fecha(fila.fecha_ejecucion) %></td>
+              <td data-etiqueta="Taller"><a href="/admin/talleres/<%= fila.id_taller %>"><%= fila.taller %></a></td>
+              <td class="numero" data-etiqueta="Participantes"><%= fila.cantidad_participantes %></td>
             </tr>
           <% }) %>
         </tbody>

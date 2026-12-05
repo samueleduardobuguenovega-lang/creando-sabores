@@ -13,11 +13,11 @@
     <tbody>
       <% registros.forEach(function (registro) { %>
         <tr>
-          <td><%= fecha(registro.creado_en) %></td>
-          <td><%= registro.responsable || 'Cuenta eliminada' %></td>
-          <td><%= registro.accion %></td>
-          <td><%= registro.entidad %> #<%= registro.entidad_id || '—' %></td>
-          <td><code><%= JSON.stringify(registro.detalle) %></code></td>
+          <td data-etiqueta="Fecha"><%= fecha(registro.creado_en) %></td>
+          <td data-etiqueta="Responsable"><%= registro.responsable || 'Cuenta eliminada' %></td>
+          <td data-etiqueta="Acción"><%= registro.accion %></td>
+          <td data-etiqueta="Entidad"><%= registro.entidad %> #<%= registro.entidad_id || '—' %></td>
+          <td data-etiqueta="Detalle"><%= registro.detalle && typeof registro.detalle === "object" ? Object.entries(registro.detalle).map(function (par) { return par[0] + ": " + par[1]; }).join(" · ") : (registro.detalle || "—") %></td>
         </tr>
       <% }) %>
     </tbody>

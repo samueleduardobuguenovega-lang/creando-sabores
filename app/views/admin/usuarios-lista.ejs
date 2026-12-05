@@ -14,12 +14,12 @@
   <tbody>
     <% usuarios.forEach(function (cuenta) { %>
       <tr>
-        <td><%= cuenta.nombre %></td>
-        <td><code><%= cuenta.usuario %></code></td>
-        <td><%= cuenta.rol === 'admin' ? 'Administrador' : 'Docente' %></td>
-        <td><%= cuenta.activo ? 'Activo' : 'Desactivado' %></td>
-        <td><%= fecha(cuenta.creado_en) %></td>
-        <td><a href="/admin/usuarios/<%= cuenta.id %>/editar">Editar</a></td>
+        <td data-etiqueta="Nombre"><%= cuenta.nombre %></td>
+        <td data-etiqueta="Usuario"><code><%= cuenta.usuario %></code></td>
+        <td data-etiqueta="Rol"><%= cuenta.rol === 'admin' ? 'Administrador' : 'Docente' %></td>
+        <td data-etiqueta="Estado"><%= cuenta.activo ? 'Activo' : 'Desactivado' %></td>
+        <td data-etiqueta="Creado"><%= fecha(cuenta.creado_en) %></td>
+        <td data-etiqueta=""><a href="/admin/usuarios/<%= cuenta.id %>/editar">Editar</a></td>
       </tr>
     <% }) %>
   </tbody>

@@ -11,7 +11,6 @@ router.get('/', async (req, res, next) => {
               COUNT(*) FILTER (WHERE estado = 'finalizado')::int AS finalizados
          FROM taller`
     );
-    const { rows: recetas } = await query('SELECT COUNT(*)::int AS total FROM receta');
     const { rows: ultimos } = await query(
       `SELECT t.id, t.nombre, t.tematica, t.estado, t.fecha_planificada,
               COUNT(e.id)::int AS ejecuciones
@@ -25,7 +24,6 @@ router.get('/', async (req, res, next) => {
     res.render('publico/inicio', {
       titulo: 'Inicio',
       resumen: resumen[0],
-      totalRecetas: recetas[0].total,
       ultimos,
     });
   } catch (error) {
@@ -76,12 +74,10 @@ router.get('/ejecuciones', async (req, res, next) => {
   }
 });
 
-// El listado público de recetas lo construye Francisco en su tarea (T5).
+// El listado público de recetas todavía no está construido.
 router.get('/recetas', (req, res) => {
   res.render('pendiente', {
     titulo: 'Recetas',
-    responsable: 'Francisco Puelles',
-    tarea: 'T5',
     descripcion: 'Buscador y fichas de recetas en PDF para el público.',
   });
 });

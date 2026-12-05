@@ -21,10 +21,6 @@
         <% if (usuario) { %>
           <a href="/panel" class="<%= rutaActual === '/panel' ? 'activo' : '' %>">Panel</a>
           <a href="/admin/talleres" class="<%= rutaActual.startsWith('/admin/talleres') ? 'activo' : '' %>">Talleres</a>
-          <a href="/admin/recetas" class="<%= rutaActual === '/admin/recetas' ? 'activo' : '' %>">Recetas</a>
-          <a href="/admin/documentos" class="<%= rutaActual === '/admin/documentos' ? 'activo' : '' %>">Documentos</a>
-          <a href="/admin/videos" class="<%= rutaActual === '/admin/videos' ? 'activo' : '' %>">Videos</a>
-          <a href="/admin/ejecuciones" class="<%= rutaActual === '/admin/ejecuciones' ? 'activo' : '' %>">Ejecuciones</a>
           <% if (usuario.rol === 'admin') { %>
             <a href="/admin/usuarios" class="<%= rutaActual.startsWith('/admin/usuarios') ? 'activo' : '' %>">Usuarios</a>
             <a href="/admin/auditoria" class="<%= rutaActual === '/admin/auditoria' ? 'activo' : '' %>">Auditoría</a>
@@ -32,7 +28,6 @@
         <% } else { %>
           <a href="/" class="<%= rutaActual === '/' ? 'activo' : '' %>">Inicio</a>
           <a href="/talleres" class="<%= rutaActual === '/talleres' ? 'activo' : '' %>">Talleres</a>
-          <a href="/recetas" class="<%= rutaActual === '/recetas' ? 'activo' : '' %>">Recetas</a>
           <a href="/ejecuciones" class="<%= rutaActual === '/ejecuciones' ? 'activo' : '' %>">Ejecuciones</a>
         <% } %>
       </nav>

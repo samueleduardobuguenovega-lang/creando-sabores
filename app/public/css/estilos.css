@@ -534,6 +534,39 @@ code {
   .ficha { grid-template-columns: 1fr; }
   .ficha dt { margin-top: 0.6rem; }
 
-  .tabla { display: block; overflow-x: auto; white-space: nowrap; }
+  /* En el teléfono no hay scroll horizontal: cada fila se convierte en una tarjeta
+     y cada celda lleva su etiqueta delante. */
+  .tabla, .tabla thead, .tabla tbody, .tabla tr, .tabla th, .tabla td { display: block; }
+  .tabla { overflow: visible; white-space: normal; }
+  .tabla thead { position: absolute; left: -9999px; }
+  .tabla tr {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+    padding: 0.7rem 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+  .tabla tbody tr:last-child { margin-bottom: 0; }
+  .tabla td {
+    border: 0;
+    padding: 0.28rem 0;
+    white-space: normal;
+    text-align: left;
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  .tabla td::before {
+    content: attr(data-etiqueta);
+    flex: 0 0 6.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tinta-suave);
+  }
+  .tabla td[data-etiqueta=""]::before { content: ""; flex: 0 0 0; }
+  .tabla td.numero { text-align: left; }
+  .tabla td:empty { display: none; }
   .filtros input, .filtros select { width: 100%; }
 }

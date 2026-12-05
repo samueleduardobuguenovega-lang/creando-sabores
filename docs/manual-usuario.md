@@ -34,7 +34,7 @@ Muestra:
 - Total de talleres registrados y cuántos están planificados, en ejecución y finalizados.
 - Los últimos talleres ejecutados, con fecha y cantidad de participantes.
 - Los talleres recién creados, con su estado.
-- Accesos directos a **Nuevo taller**, **Consultar talleres** y **Registrar ejecución**.
+- Accesos directos a **Nuevo taller** y **Consultar talleres**.
 
 ## 4. Talleres
 
@@ -58,14 +58,14 @@ muestra cuántas recetas y cuántas ejecuciones tiene cada taller.
 
 ## 5. Recetas
 
-*(T5 — Francisco Puelles)*
+*(T5 — Francisco Puelles. Todavía no está disponible en la aplicación: esta sección describe lo que hará cuando se implemente.)*
 
 Cada receta tiene un código único, un nombre, una descripción y el enlace de su ficha en PDF. Una misma
 receta se puede asociar a varios talleres: se registra una sola vez y se reutiliza.
 
 ## 6. Documentos y videos
 
-*(T7 y T8 — Goran Almendra)*
+*(T7 y T8 — Goran Almendra. Todavía no está disponible en la aplicación: esta sección describe lo que hará cuando se implemente.)*
 
 - **Documentos**: se sube el PDF, se le pone un nombre y se asocia a un taller o a una receta. Se puede
   leer dentro del navegador, sin descargarlo. Solo se ve con sesión iniciada.
@@ -74,7 +74,7 @@ receta se puede asociar a varios talleres: se registra una sola vez y se reutili
 
 ## 7. Ejecuciones
 
-*(T6 — Francisco Puelles)*
+*(T6 — Francisco Puelles. Todavía no está disponible en la aplicación: esta sección describe lo que hará cuando se implemente.)*
 
 Documenta lo que realmente pasó:
 

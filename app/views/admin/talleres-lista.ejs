@@ -37,12 +37,12 @@
     <tbody>
       <% talleres.forEach(function (taller) { %>
         <tr>
-          <td><a href="/admin/talleres/<%= taller.id %>"><%= taller.nombre %></a></td>
-          <td><%= taller.tematica %></td>
-          <td><%= fecha(taller.fecha_planificada) %></td>
-          <td><span class="insignia insignia-<%= taller.estado %>"><%= etiquetaEstado[taller.estado] %></span></td>
-          <td class="numero"><%= taller.recetas %></td>
-          <td class="numero"><%= taller.ejecuciones %></td>
+          <td data-etiqueta="Taller"><a href="/admin/talleres/<%= taller.id %>"><%= taller.nombre %></a></td>
+          <td data-etiqueta="Temática"><%= taller.tematica %></td>
+          <td data-etiqueta="Fecha"><%= fecha(taller.fecha_planificada) %></td>
+          <td data-etiqueta="Estado"><span class="insignia insignia-<%= taller.estado %>"><%= etiquetaEstado[taller.estado] %></span></td>
+          <td class="numero" data-etiqueta="Recetas"><%= taller.recetas %></td>
+          <td class="numero" data-etiqueta="Ejecuciones"><%= taller.ejecuciones %></td>
         </tr>
       <% }) %>
     </tbody>
